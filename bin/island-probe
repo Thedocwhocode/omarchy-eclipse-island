@@ -1,0 +1,31 @@
+#!/bin/bash
+# Uma amostra barata do estado que a ilha não recebe por evento.
+# Saída: uma linha JSON {"rec":<mtime do pid da gravação ou 0>,"upd","sudo","awake","night":<0|1>,"agents":{...}}
+rt="${XDG_RUNTIME_DIR:-/tmp}"
+
+rec=0
+pidf="$rt/omarchy-screenrecord-pid"
+if [[ -f $pidf ]]; then
+  pid=$(<"$pidf")
+  if [[ $pid =~ ^[0-9]+$ ]] && kill -0 "$pid" 2>/dev/null; then
+    rec=$(stat -c %Y "$pidf" 2>/dev/null || echo 0)
+  fi
+fi
+
+upd=0
+lock="$rt/omarchy-update.lock"
+if [[ -e $lock ]] && ! flock -n "$lock" true 2>/dev/null; then
+  upd=1
+fi
+
+sudo=0
+omarchy-sudo-passwordless --active >/dev/null 2>&1 && sudo=1
+awake=0
+[[ -f "$HOME/.local/state/omarchy/indicators/stay-awake" ]] && awake=1
+night=0
+pgrep -x hyprsunset >/dev/null 2>&1 && omarchy-toggle-nightlight --status 2>/dev/null | grep -q '"enabled":true' && night=1
+
+count() { pgrep -c -x "$1" 2>/dev/null || true; }
+claude=$(count claude); codex=$(count codex); agy=$(count agy)
+printf '{"rec":%s,"upd":%s,"sudo":%s,"awake":%s,"night":%s,"agents":{"claude":%s,"codex":%s,"agy":%s}}\n' \
+  "${rec:-0}" "$upd" "$sudo" "$awake" "$night" "${claude:-0}" "${codex:-0}" "${agy:-0}"

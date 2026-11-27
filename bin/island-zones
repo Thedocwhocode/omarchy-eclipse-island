@@ -1,0 +1,12 @@
+#!/bin/bash
+# island-zones "Nome=Zona/IANA" ... -> JSON [{"name","time","day"}] (relógio mundial)
+# Nome e zona são validados antes de qualquer uso; nada vai para um shell.
+out="["; sep=""
+for arg in "$@"; do
+  name=${arg%%=*}; zone=${arg#*=}
+  [[ $zone =~ ^[A-Za-z_]+(/[A-Za-z0-9_+-]+){0,2}$ && -e /usr/share/zoneinfo/$zone ]] || continue
+  name=$(printf '%s' "$name" | tr -cd '[:alnum:] ._-' | cut -c1-24)
+  t=$(TZ="$zone" date +%H:%M); d=$(TZ="$zone" date +%a)
+  out+="$sep{\"name\":\"$name\",\"time\":\"$t\",\"day\":\"$d\"}"; sep=","
+done
+echo "$out]"

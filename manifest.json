@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.thedocwhocode.eclipse-island",
+  "name": "Eclipse Island",
+  "version": "1.0.0",
+  "author": "Thedocwhocode",
+  "license": "MIT",
+  "description": "Dynamic Island for the Omarchy bar: clock + weather at rest, live activities (music, screen recording, reminders, WhatsApp Web, dictation, updates), a control center that absorbs the bar's indicators, and a local music player. Dark red Eclipse look.",
+  "kinds": [
+    "bar-widget",
+    "service"
+  ],
+  "entryPoints": {
+    "barWidget": "Island.qml",
+    "service": "Service.qml"
+  },
+  "barWidget": {
+    "displayName": "Eclipse Island",
+    "description": "Dynamic Island with clock, live activities, control center and music player",
+    "category": "Status",
+    "allowMultiple": false,
+    "defaultSection": "center",
+    "defaults": {
+      "clockFormat": "dddd HH:mm",
+      "clockFormatAlt": "d MMMM 'W'ww yyyy",
+      "expandOnHover": true,
+      "sounds": false,
+      "whatsappMatch": "whatsapp",
+      "mirrorNotifications": false,
+      "volumeOsd": false,
+      "agents": true,
+      "cities": []
+    },
+    "schema": [
+      {
+        "key": "clockFormat",
+        "type": "string",
+        "label": "Clock format",
+        "defaultValue": "dddd HH:mm"
+      },
+      {
+        "key": "clockFormatAlt",
+        "type": "string",
+        "label": "Alternate clock format (right click)",
+        "defaultValue": "d MMMM 'W'ww yyyy"
+      },
+      {
+        "key": "expandOnHover",
+        "type": "boolean",
+        "label": "Expand on hover",
+        "defaultValue": true
+      },
+      {
+        "key": "sounds",
+        "type": "boolean",
+        "label": "Theme sounds on alerts",
+        "defaultValue": false
+      },
+      {
+        "key": "whatsappMatch",
+        "type": "string",
+        "label": "WhatsApp match (regex)",
+        "defaultValue": "whatsapp"
+      },
+      {
+        "key": "mirrorNotifications",
+        "type": "boolean",
+        "label": "Show other notifications",
+        "defaultValue": false
+      },
+      {
+        "key": "volumeOsd",
+        "type": "boolean",
+        "label": "Show volume changes",
+        "defaultValue": false
+      },
+      {
+        "key": "agents",
+        "type": "boolean",
+        "label": "Count running AI agents",
+        "defaultValue": true
+      }
+    ]
+  }
+}
